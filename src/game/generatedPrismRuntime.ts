@@ -5987,12 +5987,28 @@ export function Foundation_Mechanization_V1_Model_permissionsWrite(xs: ReadonlyA
   return ((_m0) => _m0.length === 0 ? true : ((head_1, tail_2) => ((Foundation_Mechanization_V1_Model_memberString(head_1.scope, (["contents", "actions"] as ReadonlyArray<string>)) && _valEq(head_1.access, "write")) && Foundation_Mechanization_V1_Model_permissionsWrite(tail_2)))(_m0[0], _m0.slice(1)))(xs);
 }
 
+export function Foundation_Mechanization_V1_Model_natCount(xs: ReadonlyArray<bigint>): bigint {
+  return ((_m0) => _m0.length === 0 ? 0n : ((_head_1, tail_2) => (Foundation_Mechanization_V1_Model_natCount(tail_2) + 1n))(_m0[0], _m0.slice(1)))(xs);
+}
+
+export function Foundation_Mechanization_V1_Model_stringCount(xs: ReadonlyArray<string>): bigint {
+  return ((_m0) => _m0.length === 0 ? 0n : ((_head_1, tail_2) => (Foundation_Mechanization_V1_Model_stringCount(tail_2) + 1n))(_m0[0], _m0.slice(1)))(xs);
+}
+
+export function Foundation_Mechanization_V1_Model_permissionCount(xs: ReadonlyArray<Foundation_Mechanization_V1_Model_Permission>): bigint {
+  return ((_m0) => _m0.length === 0 ? 0n : ((_head_1, tail_2) => (Foundation_Mechanization_V1_Model_permissionCount(tail_2) + 1n))(_m0[0], _m0.slice(1)))(xs);
+}
+
+export function Foundation_Mechanization_V1_Model_weightCount(xs: ReadonlyArray<Foundation_Mechanization_V1_Model_Weight>): bigint {
+  return ((_m0) => _m0.length === 0 ? 0n : ((_head_1, tail_2) => (Foundation_Mechanization_V1_Model_weightCount(tail_2) + 1n))(_m0[0], _m0.slice(1)))(xs);
+}
+
 export function Foundation_Mechanization_V1_Model_offTheHour(xs: ReadonlyArray<bigint>): boolean {
   return ((_m0) => _m0.length === 0 ? true : ((head_1, tail_2) => (((0n < head_1) && (head_1 < 60n)) && Foundation_Mechanization_V1_Model_offTheHour(tail_2)))(_m0[0], _m0.slice(1)))(xs);
 }
 
 export function Foundation_Mechanization_V1_Model_thirtyApart(xs: ReadonlyArray<bigint>): boolean {
-  return ((_m0) => _m0.length === 0 ? false : ((head_1, tail_2) => ((_m3) => _m3.length === 0 ? false : ((later_4, more_5) => ((later_4 === (head_1 + 30n)) && (BigInt(more_5.length) === 0n)))(_m3[0], _m3.slice(1)))(tail_2))(_m0[0], _m0.slice(1)))(xs);
+  return ((_m0) => _m0.length === 0 ? false : ((head_1, tail_2) => ((_m3) => _m3.length === 0 ? false : ((later_4, more_5) => ((later_4 === (head_1 + 30n)) && (Foundation_Mechanization_V1_Model_natCount(more_5) === 0n)))(_m3[0], _m3.slice(1)))(tail_2))(_m0[0], _m0.slice(1)))(xs);
 }
 
 export function Foundation_Mechanization_V1_Model_distinctStrings(values: ReadonlyArray<string>): boolean {
@@ -6057,7 +6073,7 @@ export function Foundation_Mechanization_V1_Model_sameCounts(probe: ReadonlyArra
 }
 
 export function Foundation_Mechanization_V1_Model_isPermutation(xs: ReadonlyArray<string>, ys: ReadonlyArray<string>): boolean {
-  return ((BigInt(xs.length) === BigInt(ys.length)) && (Foundation_Mechanization_V1_Model_sameCounts(xs, xs, ys) && Foundation_Mechanization_V1_Model_sameCounts(ys, xs, ys)));
+  return ((Foundation_Mechanization_V1_Model_stringCount(xs) === Foundation_Mechanization_V1_Model_stringCount(ys)) && (Foundation_Mechanization_V1_Model_sameCounts(xs, xs, ys) && Foundation_Mechanization_V1_Model_sameCounts(ys, xs, ys)));
 }
 
 export function Foundation_Mechanization_V1_Model_byWeight(table: ReadonlyArray<Foundation_Mechanization_V1_Model_Weight>, family: string, ordered: ReadonlyArray<string>): boolean {
@@ -6112,11 +6128,11 @@ export function Foundation_Mechanization_V1_Model_portfolioSubsets(): ReadonlyAr
 }
 
 export function Foundation_Mechanization_V1_Model_sameWeights(xs: ReadonlyArray<Foundation_Mechanization_V1_Model_Weight>, ys: ReadonlyArray<Foundation_Mechanization_V1_Model_Weight>): boolean {
-  return ((_m0) => _m0.length === 0 ? (BigInt(ys.length) === 0n) : ((head_1, tail_2) => ((_m3) => _m3.length === 0 ? false : ((y_4, rest_5) => ((_valEq(head_1.strategy, y_4.strategy) && _valEq(head_1.family, y_4.family)) && ((head_1.value === y_4.value) && Foundation_Mechanization_V1_Model_sameWeights(tail_2, rest_5))))(_m3[0], _m3.slice(1)))(ys))(_m0[0], _m0.slice(1)))(xs);
+  return ((_m0) => _m0.length === 0 ? (Foundation_Mechanization_V1_Model_weightCount(ys) === 0n) : ((head_1, tail_2) => ((_m3) => _m3.length === 0 ? false : ((y_4, rest_5) => ((_valEq(head_1.strategy, y_4.strategy) && _valEq(head_1.family, y_4.family)) && ((head_1.value === y_4.value) && Foundation_Mechanization_V1_Model_sameWeights(tail_2, rest_5))))(_m3[0], _m3.slice(1)))(ys))(_m0[0], _m0.slice(1)))(xs);
 }
 
 export function Foundation_Mechanization_V1_Model_sameStrings(xs: ReadonlyArray<string>, ys: ReadonlyArray<string>): boolean {
-  return ((_m0) => _m0.length === 0 ? (BigInt(ys.length) === 0n) : ((head_1, tail_2) => ((_m3) => _m3.length === 0 ? false : ((y_4, rest_5) => (_valEq(head_1, y_4) && Foundation_Mechanization_V1_Model_sameStrings(tail_2, rest_5)))(_m3[0], _m3.slice(1)))(ys))(_m0[0], _m0.slice(1)))(xs);
+  return ((_m0) => _m0.length === 0 ? (Foundation_Mechanization_V1_Model_stringCount(ys) === 0n) : ((head_1, tail_2) => ((_m3) => _m3.length === 0 ? false : ((y_4, rest_5) => (_valEq(head_1, y_4) && Foundation_Mechanization_V1_Model_sameStrings(tail_2, rest_5)))(_m3[0], _m3.slice(1)))(ys))(_m0[0], _m0.slice(1)))(xs);
 }
 
 let _c_Foundation_View_Text_V1_Model_textApplicationProfile: string | undefined;
@@ -8233,6 +8249,10 @@ export const PRISM_COMPILED_MODULES = {
     "budgetSum": Foundation_Mechanization_V1_Model_budgetSum,
     "gateShare": Foundation_Mechanization_V1_Model_gateShare,
     "permissionsWrite": Foundation_Mechanization_V1_Model_permissionsWrite,
+    "natCount": Foundation_Mechanization_V1_Model_natCount,
+    "stringCount": Foundation_Mechanization_V1_Model_stringCount,
+    "permissionCount": Foundation_Mechanization_V1_Model_permissionCount,
+    "weightCount": Foundation_Mechanization_V1_Model_weightCount,
     "offTheHour": Foundation_Mechanization_V1_Model_offTheHour,
     "thirtyApart": Foundation_Mechanization_V1_Model_thirtyApart,
     "distinctStrings": Foundation_Mechanization_V1_Model_distinctStrings,
@@ -8553,11 +8573,11 @@ export const PRISM_COMPILED_MODULES = {
 export type PrismCompiledModuleName = keyof typeof PRISM_COMPILED_MODULES;
 
 export const GENERATED_PRISM_MECHANIZED_MANIFEST = {
-  "sourceTreeDigestSha256": "6e3dd447147dd3230caaa7e0ebe2503f77c02eaabe374204e966ac0290f86cdd",
+  "sourceTreeDigestSha256": "49ed59c4ff6b678b8b8064294f2245e7f20caf2f593a1c656866ee90b0e28c21",
   "moduleCount": 30,
   "inductiveCount": 2,
   "structureCount": 173,
-  "definitionCount": 1206,
+  "definitionCount": 1210,
   "theoremCount": 196,
   "modules": [
     {
@@ -8889,7 +8909,7 @@ export const GENERATED_PRISM_MECHANIZED_MANIFEST = {
       ],
       "inductiveCount": 0,
       "structureCount": 12,
-      "definitionCount": 148,
+      "definitionCount": 152,
       "theoremCount": 27
     },
     {

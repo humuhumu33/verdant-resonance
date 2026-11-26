@@ -812,6 +812,50 @@ definition{
 }
 
 definition{
+  name: natCount,
+  parameters: [xs : (List Nat)],
+  result: Nat,
+  body: (match xs
+    | List.nil => 0
+    | List.cons head tail => ((natCount tail) + 1)),
+  axioms: [],
+  recursive_argument: xs
+}
+
+definition{
+  name: stringCount,
+  parameters: [xs : (List String)],
+  result: Nat,
+  body: (match xs
+    | List.nil => 0
+    | List.cons head tail => ((stringCount tail) + 1)),
+  axioms: [],
+  recursive_argument: xs
+}
+
+definition{
+  name: permissionCount,
+  parameters: [xs : (List Permission)],
+  result: Nat,
+  body: (match xs
+    | List.nil => 0
+    | List.cons head tail => ((permissionCount tail) + 1)),
+  axioms: [],
+  recursive_argument: xs
+}
+
+definition{
+  name: weightCount,
+  parameters: [xs : (List Weight)],
+  result: Nat,
+  body: (match xs
+    | List.nil => 0
+    | List.cons head tail => ((weightCount tail) + 1)),
+  axioms: [],
+  recursive_argument: xs
+}
+
+definition{
   name: offTheHour,
   parameters: [xs : (List Nat)],
   result: Bool,
@@ -830,7 +874,7 @@ definition{
     | List.nil => false
     | List.cons head tail => (match tail
     | List.nil => false
-    | List.cons later more => ((later =? (head + 30)) && ((prim length more : Nat) =? 0)))),
+    | List.cons later more => ((later =? (head + 30)) && ((natCount more) =? 0)))),
   axioms: []
 }
 
@@ -867,7 +911,7 @@ theorem{
 theorem{
   name: permissionsContentsActionsWrite,
   parameters: [],
-  statement: (((permissionsWrite (permissions)) && ((prim length (permissions) : Nat) =? 2)) = true),
+  statement: (((permissionsWrite (permissions)) && ((permissionCount (permissions)) =? 2)) = true),
   proof: decide{},
   axioms: []
 }
@@ -907,7 +951,7 @@ theorem{
 theorem{
   name: concurrencySingle,
   parameters: [],
-  statement: ((((prim length (concurrencyGroups) : Nat) =? 1) && (not (cancelInProgress))) = true),
+  statement: ((((stringCount (concurrencyGroups)) =? 1) && (not (cancelInProgress))) = true),
   proof: decide{},
   axioms: []
 }
@@ -1088,7 +1132,7 @@ definition{
   name: isPermutation,
   parameters: [xs : (List String), ys : (List String)],
   result: Bool,
-  body: (((prim length xs : Nat) =? (prim length ys : Nat)) && ((sameCounts xs xs ys) && (sameCounts ys xs ys))),
+  body: (((stringCount xs) =? (stringCount ys)) && ((sameCounts xs xs ys) && (sameCounts ys xs ys))),
   axioms: []
 }
 
@@ -1200,7 +1244,7 @@ definition{
   parameters: [xs : (List Weight), ys : (List Weight)],
   result: Bool,
   body: (match xs
-    | List.nil => ((prim length ys : Nat) =? 0)
+    | List.nil => ((weightCount ys) =? 0)
     | List.cons head tail => (match ys
     | List.nil => false
     | List.cons y rest => (((prim equal (project head strategy) (project y strategy) : Bool) && (prim equal (project head family) (project y family) : Bool)) && (((project head value) =? (project y value)) && (sameWeights tail rest))))),
@@ -1213,7 +1257,7 @@ definition{
   parameters: [xs : (List String), ys : (List String)],
   result: Bool,
   body: (match xs
-    | List.nil => ((prim length ys : Nat) =? 0)
+    | List.nil => ((stringCount ys) =? 0)
     | List.cons head tail => (match ys
     | List.nil => false
     | List.cons y rest => ((prim equal head y : Bool) && (sameStrings tail rest)))),

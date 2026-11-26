@@ -4,10 +4,10 @@
   "generationIndex": 0,
   "parentGenerationId": null,
   "fileCount": 58,
-  "totalSourceBytes": 2873137,
-  "archiveBytes": 2873391,
-  "corpusKappa": "43ab0e8b0ff290ea831ebb5de1c8ae3a0a1516754aa74cc0e6f2d15b39760867",
-  "treeKappa": "3126e6ccd54e9821056bddaccadadd220a01452687ab1395cedfb59e814ba063",
+  "totalSourceBytes": 2873979,
+  "archiveBytes": 2874233,
+  "corpusKappa": "5466340c16ff23901c1d3ee2ede64ef35fb0be12517dc0f63e1229057c2c085e",
+  "treeKappa": "8fc8f746d05281dfe3a5a2f03ebd689d0dce754548cb5be4bf0afcc9b02bd78c",
   "telosLoss": 180,
   "computeSteps": 4096,
   "compiledWasmBytes": 86067,
@@ -132,8 +132,8 @@
     {
       "index": 18,
       "path": "prism/src/Foundation/Mechanization/V1/Model.lex.tex",
-      "bytes": 53379,
-      "sha256Kappa": "ce608749672f4140d852a573308386fb72e41211c778c5bd33f618d7edfa0fdc"
+      "bytes": 54221,
+      "sha256Kappa": "597507307aaf73f9c6b14fc193d09696e30d52308bb55947ecf198395cbb033f"
     },
     {
       "index": 19,
